@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Professional Polish Color Palette */
+  --color-bg: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-aside: #0F172A;
+  --color-ink: #0F172A;
+  --color-ink-light: #64748B;
+  --color-primary: #2563EB;
+  --color-border: #E2E8F0;
+  --color-border-dark: #1E293B;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans selection:bg-primary/20;
+  }
+}
+
+.glass-card {
+  @apply bg-white border border-border shadow-sm rounded-xl transition-all duration-300;
+}
+
+.sidebar-link {
+  @apply flex items-center gap-3 px-3 py-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer text-sm font-medium;
+}
+
+.sidebar-link.active {
+  @apply text-white bg-blue-600;
+}
+
+.data-cell {
+  @apply py-3 border-b border-border/50 font-mono text-[11px] text-slate-500;
+}
+
+.priority-high { @apply text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-100 text-[9px] font-bold uppercase tracking-wider; }
+.priority-medium { @apply text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 text-[9px] font-bold uppercase tracking-wider; }
+.priority-low { @apply text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 text-[9px] font-bold uppercase tracking-wider; }
+
+.infrastructure-dot {
+  @apply w-1.5 h-1.5 rounded-full;
+}

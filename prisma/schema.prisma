@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  domain       String?
+  industry     String?
+  signals      Signal[]
+  leads        Lead[]
+  marketEvents MarketEvent[]
+  riskEvents   RiskEvent[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Signal {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  type        String
+  description String
+  source      String?
+  score       Int      @default(0)
+  companyId   String   @db.ObjectId
+  company     Company  @relation(fields: [companyId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Lead {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  priority  String
+  status    String   @default("NEW")
+  reasoning String?
+  companyId String   @db.ObjectId
+  company   Company  @relation(fields: [companyId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model MarketEvent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  category    String?
+  impact      String?
+  companyId   String?  @db.ObjectId
+  company     Company? @relation(fields: [companyId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model RiskEvent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  type        String
+  severity    String
+  details     String
+  isResolved  Boolean  @default(false)
+  companyId   String?  @db.ObjectId
+  company     Company? @relation(fields: [companyId], references: [id])
+  createdAt   DateTime @default(now())
+}

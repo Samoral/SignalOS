@@ -1,0 +1,6 @@
+{
+  "name": "SignalOS",
+  "description": "AI-powered business intelligence system for GTM, market, and security intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
